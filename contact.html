@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pawfect - Contact Us</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="site-wrapper">
+
+    <aside class="far-left-tab">
+      <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Toggle Navigation Menu">☰</button>
+      <div id="sidebar-drawer" class="sidebar-drawer">
+        <div class="category-block">
+          <h4 class="category-title">🛍️ Product Categories</h4>
+          <ul class="category-list">
+            <li><a href="products.html">All Products & Services</a></li>
+            <li><a href="products.html?cat=dog">🐶 Dog Supplies</a></li>
+            <li><a href="products.html?cat=cat">🐱 Cat Supplies</a></li>
+            <li><a href="products.html?cat=health">💊 Healthcare & Wellness</a></li>
+            <li><a href="products.html?cat=grooming">✂️ Grooming Packages</a></li>
+          </ul>
+        </div>
+        <div class="category-block">
+          <h4 class="category-title">❓ Quick Help</h4>
+          <ul class="category-list">
+            <li><a href="index.html">🏠 Home Page</a></li>
+            <li><a href="about.html">ℹ️ About Us</a></li>
+            <li><a href="contact.html" class="active">📞 Contact & Booking</a></li>
+            <li><a href="products.html#grooming-terms">📄 Grooming Terms & Policy</a></li>
+            <li><a href="petsmore_pricelist.pdf" download>📥 Download Price List (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-page-wrapper">
+
+      <header class="top-header">
+        <div class="logo">
+          <a href="index.html">
+            <img src="images/header.png" alt="Pawfect Pet Supplies Logo" class="logo-img">
+          </a>
+        </div>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Products & Services</a></li>
+            <li><a href="contact.html" class="active">Contact Us</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main class="main-content">
+        <section class="contact-section">
+          <h2>Get in Touch & Service Booking Form</h2>
+          <p>Please fill out your contact details and service requirements below. Our team will respond within 24 hours.</p>
+
+          <form action="#" method="POST" class="contact-form">
+            <fieldset>
+              <legend>Customer & Booking Information</legend>
+
+              <div class="form-grid-2col">
+                <div class="form-group">
+                  <label for="name">Contact Person Full Name *</label>
+                  <input type="text" id="name" name="name" required placeholder="e.g. Ahmad Razak">
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email Address *</label>
+                  <input type="email" id="email" name="email" required placeholder="name@example.com">
+                </div>
+
+                <div class="form-group">
+                  <label for="service-date">Preferred Date & Time *</label>
+                  <input type="datetime-local" id="service-date" name="service_date" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="branch">Preferred Branch Location *</label>
+                  <select id="branch" name="branch">
+                    <option value="selangor">Selangor Branch (Kajang Hub)</option>
+                    <option value="kl">Kuala Lumpur Main Hub</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Select Pet Type *</label>
+                  <div class="inline-group">
+                    <input type="radio" id="dog" name="pet_type" value="Dog" checked>
+                    <label for="dog" class="inline">Dog 🐶</label>
+                    <input type="radio" id="cat" name="pet_type" value="Cat">
+                    <label for="cat" class="inline">Cat 🐱</label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Services Interested In *</label>
+                  <div class="inline-group">
+                    <input type="checkbox" id="c-food" name="interests" value="Food">
+                    <label for="c-food" class="inline">Pet Food & Supplies</label>
+                    <input type="checkbox" id="c-grooming" name="interests" value="Grooming">
+                    <label for="c-grooming" class="inline">Grooming & Spa</label>
+                  </div>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="message">Your Message or Booking Details *</label>
+                  <textarea id="message" name="message" rows="6" required placeholder="Specify your pet breed, age, special dietary needs, or grooming requirements..."></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary submit-btn">Submit Booking Request</button>
+          </form>
+        </section>
+      </main>
+	  
+	   <!-- Footer  -->
+      <footer id="site-footer" class="site-footer"></footer>
+
+    </div>
+  </div>
+  <div class="social-bar">
+  <a href="https://web.facebook.com/upnm2u/?_rdc=1&_rdr#" class="fb" aria-label="Facebook"><span>Facebook</span><img src="images/fb.png" ></a>
+  <a href="https://www.instagram.com/upnmofficial/" class="ig" aria-label="Instagram"><span>Instagram</span><img src="images/ig.png" ></a>
+  <a href="https://wa.me/60109252904" class="wa" aria-label="WhatsApp"><span>WhatsApp</span><img src="images/ws.png" ></a>
+  <a href="https://www.tiktok.com/@upnmofficial?lang=en" class="tt" aria-label="TikTok"><span>TikTok</span><img src="images/tt.png" ></a>
+  <a href="https://t.me/nrnrisaa" class="tg" aria-label="Telegram"><span>Telegram</span><img src="images/tele.png" ></a>
+</div>
+
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>

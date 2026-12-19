@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pawfect - Products & Services</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="site-wrapper">
+
+    <aside class="far-left-tab">
+      <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Toggle Navigation Menu">☰</button>
+      <div id="sidebar-drawer" class="sidebar-drawer">
+        <div class="category-block">
+          <h4 class="category-title">🛍️ Product Categories</h4>
+          <ul class="category-list">
+            <li><a href="#" class="active" onclick="filterProducts('all')">All Products & Services</a></li>
+            <li><a href="#" onclick="filterProducts('dog')">🐶 Dog Supplies</a></li>
+            <li><a href="#" onclick="filterProducts('cat')">🐱 Cat Supplies</a></li>
+            <li><a href="#" onclick="filterProducts('health')">💊 Healthcare & Wellness</a></li>
+            <li><a href="#" onclick="filterProducts('grooming')">✂️ Grooming Packages</a></li>
+          </ul>
+        </div>
+        <div class="category-block">
+          <h4 class="category-title">❓ Quick Help</h4>
+          <ul class="category-list">
+            <li><a href="index.html">🏠 Home Page</a></li>
+            <li><a href="about.html">ℹ️ About Us</a></li>
+            <li><a href="contact.html">📞 Contact & Booking</a></li>
+            <li><a href="#grooming-terms">📄 Grooming Terms & Policy</a></li>
+            <li><a href="petsmore_pricelist.pdf" download>📥 Download Price List (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-page-wrapper">
+
+      <header class="top-header">
+        <div class="logo">
+          <a href="index.html">
+            <img src="images/header.png" alt="Pawfect Pet Supplies Logo" class="logo-img">
+          </a>
+        </div>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html" class="active">Products & Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main class="main-content">
+        <section class="products-header">
+          <h2>Our Products & Services Gallery</h2>
+          <p>Browse our premium pet products and professional grooming packages. Click any card for detailed info!</p>
+
+          <div class="filter-bar">
+            <label for="categoryFilter">Category Filter: </label>
+            <select id="categoryFilter" onchange="filterProducts(this.value)">
+              <option value="all">Show All Categories</option>
+              <option value="dog">Dog Food & Supplies</option>
+              <option value="cat">Cat Food & Supplies</option>
+              <option value="health">Healthcare & Paste</option>
+              <option value="grooming">Grooming Packages</option>
+            </select>
+            <a href="petsmore_pricelist.pdf" download class="btn btn-primary" style="margin-left:15px;">📄 Download Price List (PDF)</a>
+          </div>
+        </section>
+
+        <!-- Product Cards Grid -->
+        <div class="product-grid" id="productGrid">
+          <div class="product-card item-dog" onclick="openModal('ACANA Adult Dog Recipe 2kg', 'Brand: ACANA (Dog Food)', '60% quality animal ingredients including fresh free-run chicken & raw hake.', 'RM 113.00', 'images/acana adult dog.png')">
+            <img src="images/acana adult dog.png" alt="ACANA Adult Dog">
+            <h3>ACANA Adult Dog 2kg</h3>
+            <p class="brand">Brand: ACANA</p>
+            <p class="product-price">RM 113.00</p>
+            <span class="click-hint">Click for details</span>
+          </div>
+
+          <div class="product-card item-dog" onclick="openModal('ACANA Small Breed Adult 2kg', 'Brand: ACANA (Dog Food)', 'Crafted with 60% animal protein with smaller kibble bites.', 'RM 115.00', 'images/acana small breed adult dog.png')">
+            <img src="images/acana small breed adult dog.png" alt="ACANA Small Breed">
+            <h3>ACANA Small Breed 2kg</h3>
+            <p class="brand">Brand: ACANA</p>
+            <p class="product-price">RM 115.00</p>
+            <span class="click-hint">Click for details</span>
+          </div>
+
+          <div class="product-card item-cat" onclick="openModal('ACANA Grasslands Cat 1.8kg', 'Brand: ACANA (Cat Food)', 'Crafted with 75% animal ingredients including duck, poultry & fresh eggs.', 'RM 131.00', 'images/acana grassland cat 1.8.png')">
+            <img src="images/acana grassland cat 1.8.png" alt="ACANA Grasslands Cat">
+            <h3>ACANA Grasslands Cat 1.8kg</h3>
+            <p class="brand">Brand: ACANA</p>
+            <p class="product-price">RM 131.00</p>
+            <span class="click-hint">Click for details</span>
+          </div>
+
+          <div class="product-card item-health" onclick="openModal('OMEGAPETS Multivitamin Paste 60ml', 'Brand: OMEGAPET (Healthcare)', 'Packed with essential vitamins & prebiotics for immune & digestive care.', 'RM 42.00', 'images/omegapet multivitamin.png')">
+            <img src="images/omegapet multivitamin.png" alt="OMEGAPETS Multivitamin Paste">
+            <h3>OMEGAPETS Multivitamin Paste</h3>
+            <p class="brand">Brand: OMEGAPET</p>
+            <p class="product-price">RM 42.00</p>
+            <span class="click-hint">Click for details</span>
+          </div>
+
+          <div class="product-card item-grooming" onclick="openModal('Basic Oatmeal Bath & Brush', 'Category: Grooming Service', 'Tear-free botanical shampoo bath, blow-dry, ear cleaning & coat comb-out.', 'RM 38.00', 'images/dog grooming.jpeg')">
+            <img src="images/dog grooming.jpeg" alt="Basic Oatmeal Bath">
+            <h3>Basic Oatmeal Bath</h3>
+            <p class="brand">Service Package</p>
+            <p class="product-price">RM 38.00</p>
+            <span class="click-hint">Click for details</span>
+          </div>
+
+          <div class="product-card item-grooming" onclick="openModal('Full Spa & Styling Session', 'Category: Grooming Service', '90-minute full treatment: medicated bath, sanitary trim, nail clipping & styling.', 'RM 65.00', 'images/cat grooming.jpeg')">
+            <img src="images/cat grooming.jpeg" alt="Full Spa Session">
+            <h3>Full Spa & Styling Session</h3>
+            <p class="brand">Service Package</p>
+            <p class="product-price">RM 65.00</p>
+            <span class="click-hint">Click for details</span>
+          </div>
+        </div>
+
+        <!-- Compiled Grooming Terms Section -->
+        <section id="grooming-terms" class="grooming-terms-box">
+          <h2>✂️ Grooming Terms & Conditions</h2>
+          <div class="terms-grid">
+            <div class="term-card">
+              <h4>1. Appointment Booking & Arrival</h4>
+              <p>Clients must provide pet details during booking. Please arrive 10–15 minutes prior to appointment time.</p>
+            </div>
+            <div class="term-card">
+              <h4>2. Extra Charges</h4>
+              <p>De-matting and flea-treatment baths incur additional charges depending on coat condition.</p>
+            </div>
+            <div class="term-card">
+              <h4>3. Health & Vaccinations</h4>
+              <p>Pets must be up-to-date on vaccinations before grooming session starts.</p>
+            </div>
+            <div class="term-card">
+              <h4>4. Refund Policy</h4>
+              <p>Services rendered are non-refundable. Cancellations 24h prior receive full credit towards future booking.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <div id="productModal" class="modal" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+          <span class="close-btn" onclick="closeModal()">&times;</span>
+          <img id="modalImg" src="" alt="Detail Image">
+          <span id="modalCategory" class="badge"></span>
+          <h2 id="modalTitle"></h2>
+          <p id="modalDesc"></p>
+          <h3 id="modalPrice" class="price-tag"></h3>
+          <a href="contact.html" class="btn btn-primary" style="margin-top:15px;">Proceed to Order / Book</a>
+        </div>
+      </div>
+	  
+	   <!-- Footer Container (Injected automatically by script.js) -->
+      <footer id="site-footer" class="site-footer"></footer>
+
+    </div>
+  </div>
+    <div class="social-bar">
+  <a href="https://web.facebook.com/upnm2u/?_rdc=1&_rdr#" class="fb" aria-label="Facebook"><span>Facebook</span><img src="images/fb.png" ></a>
+  <a href="https://www.instagram.com/upnmofficial/" class="ig" aria-label="Instagram"><span>Instagram</span><img src="images/ig.png" ></a>
+  <a href="https://wa.me/60109252904" class="wa" aria-label="WhatsApp"><span>WhatsApp</span><img src="images/ws.png" ></a>
+  <a href="https://www.tiktok.com/@upnmofficial?lang=en" class="tt" aria-label="TikTok"><span>TikTok</span><img src="images/tt.png" ></a>
+  <a href="https://t.me/nrnrisaa" class="tg" aria-label="Telegram"><span>Telegram</span><img src="images/tele.png" ></a>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pawfect Pet Supplies | Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="site-wrapper">
+
+    <!-- MAIN MENU  -->
+    <aside class="far-left-tab">
+      <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Toggle Navigation Menu">☰</button>
+
+      <!-- DROP DOWN MENU -->
+      <div id="sidebar-drawer" class="sidebar-drawer">
+
+        <!-- Section 1: Product Categories -->
+        <div class="category-block">
+          <h4 class="category-title">🛍️ Product Categories</h4>
+          <ul class="category-list">
+            <li><a href="products.html">All Products & Services</a></li>
+            <li><a href="products.html?cat=dog">🐶 Dog Supplies</a></li>
+            <li><a href="products.html?cat=cat">🐱 Cat Supplies</a></li>
+            <li><a href="products.html?cat=health">💊 Healthcare & Wellness</a></li>
+            <li><a href="products.html?cat=grooming">✂️ Grooming Packages</a></li>
+          </ul>
+        </div>
+
+        <!-- Section 2: Quick Help & Navigation -->
+        <div class="category-block">
+          <h4 class="category-title">❓ Quick Help</h4>
+          <ul class="category-list">
+            <li><a href="index.html" class="active">🏠 Home Page</a></li>
+            <li><a href="about.html">ℹ️ About Us</a></li>
+            <li><a href="contact.html">📞 Contact & Booking</a></li>
+            <li><a href="products.html#grooming-terms">📄 Grooming Terms & Policy</a></li>
+            <li><a href="petsmore_pricelist.pdf" download>📥 Download Price List (PDF)</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- MAIN SCREEN -->
+    <div class="main-page-wrapper">
+
+      <header class="top-header">
+        <div class="logo">
+          
+          <a href="index.html">
+            <img src="images/header.png" alt="Pawfect Pet Supplies Logo" class="logo-img">
+          </a>
+        </div>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Products & Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main class="main-content">
+        <section class="hero-banner">
+          <img src="images/banner.png" alt="Pawfect Storefront Banner" class="banner-img">
+          <div class="hero-text">
+            <h1>Welcome to Pawfect Pet Supplies</h1>
+            <p>Your premier destination for high-protein pet nutrition, accessories, and professional grooming services.</p>
+            <div class="hero-buttons">
+              <a href="products.html" class="btn btn-primary">Shop All Products</a>
+              
+              <a href="petsmore_pricelist.pdf" download class="btn btn-secondary">📄 Download Price List (PDF)</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="featured-products">
+          <h2>Featured Brands & Top Sellers</h2>
+          <div class="product-grid">
+
+            <div class="product-card">
+              <img src="images/acana adult dog.png" alt="ACANA Adult Dog Recipe 2kg">
+              <h3>ACANA Adult Dog Recipe 2kg</h3>
+              <p class="brand">Brand: ACANA</p>
+              <p class="price">RM 113.00</p>
+              <p class="desc">60% quality animal ingredients, protein-rich & nutrient-dense recipe.</p>
+              <a href="products.html" class="btn-card">View Details</a>
+            </div>
+
+            <div class="product-card">
+              <img src="images/acana grassland cat 1.8.png" alt="ACANA Grasslands Cat 1.8kg">
+              <h3>ACANA Grasslands Cat 1.8kg</h3>
+              <p class="brand">Brand: ACANA</p>
+              <p class="price">RM 131.00</p>
+              <p class="desc">Crafted with 75% animal ingredients including duck, poultry & eggs.</p>
+              <a href="products.html" class="btn-card">View Details</a>
+            </div>
+
+            <div class="product-card">
+              <img src="images/omegapet multivitamin.png" alt="OMEGAPETS Multivitamin Paste 60ml">
+              <h3>OMEGAPETS Multivitamin Paste 60ml</h3>
+              <p class="brand">Brand: OMEGAPET</p>
+              <p class="price">RM 42.00</p>
+              <p class="desc">Nutritional paste packed with essential vitamins and prebiotics for wellness.</p>
+              <a href="products.html" class="btn-card">View Details</a>
+            </div>
+
+          </div>
+        </section>
+      </main>
+
+	 <!-- Footer Container (Injected automatically by script.js) -->
+     <footer id="site-footer" class="site-footer"></footer>
+
+    </div>
+  </div>
+  <div class="social-bar">
+  <a href="#" class="fb" aria-label="Facebook"><span>Facebook</span><img src="images/fb.png" ></a>
+  <a href="#" class="ig" aria-label="Instagram"><span>Instagram</span><img src="images/ig.png" ></a>
+  <a href="#" class="wa" aria-label="WhatsApp"><span>WhatsApp</span><img src="images/ws.png" ></a>
+  <a href="#" class="tt" aria-label="TikTok"><span>TikTok</span><img src="images/tt.png" ></a>
+  <a href="#" class="tg" aria-label="Telegram"><span>Telegram</span><img src="images/tele.png" ></a>
+</div>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
