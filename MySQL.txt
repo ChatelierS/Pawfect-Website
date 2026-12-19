@@ -1,0 +1,80 @@
+
+-- 1. Create and select the database
+CREATE DATABASE IF NOT EXISTS pet_booking_db;
+USE pet_booking_db;
+
+-- 2. Users table (for Register, Login, User &amp; Admin roles)
+CREATE TABLE users (
+    user_id INT NOT NULL AUTO_INCREMENT,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'user',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id)
+);
+
+-- 3. Branches table (matches submit_booking.php)
+CREATE TABLE branches (
+    branch_id INT NOT NULL AUTO_INCREMENT,
+    branch_name VARCHAR(100) NOT NULL UNIQUE,
+    PRIMARY KEY (branch_id)
+);
+
+-- 4. Services table (matches submit_booking.php)
+CREATE TABLE services (
+    service_id INT NOT NULL AUTO_INCREMENT,
+    service_name VARCHAR(100) NOT NULL UNIQUE,
+    PRIMARY KEY (service_id)
+);
+
+-- 5. Bookings table (supports both Guest enquiries &amp; Logged-in Users + Admin status)
+CREATE TABLE bookings (
+    booking_id INT NOT NULL AUTO_INCREMENT,
+    user_id INT NULL,
+    contact_full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    preferred_datetime DATETIME NOT NULL,
+    branch_id INT NOT NULL,
+    pet_type VARCHAR(50) NOT NULL,
+    message_details TEXT,
+    status VARCHAR(20) NOT NULL DEFAULT 'Pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (booking_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE SET NULL,
+    FOREIGN KEY (branch_id) REFERENCES branches(branch_id)
+);
+
+-- 6. Junction table linking bookings to services (matches submit_booking.php)
+CREATE TABLE booking_services (
+    booking_id INT NOT NULL,
+    service_id INT NOT NULL,
+    PRIMARY KEY (booking_id, service_id),
+    FOREIGN KEY (booking_id) REFERENCES bookings(booking_id) ON DELETE CASCADE,
+    FOREIGN KEY (service_id) REFERENCES services(service_id) ON DELETE CASCADE
+);
+
+-- 7. Orders table (for logged-in Users to place product orders &amp; Admin to manage them)
+CREATE TABLE orders (
+    order_id INT NOT NULL AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    product_name VARCHAR(150) NOT NULL,
+    quantity INT NOT NULL DEFAULT 1,
+    branch_id INT NOT NULL,
+    pickup_datetime DATETIME NOT NULL,
+    notes TEXT,
+    status VARCHAR(20) NOT NULL DEFAULT 'Pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (order_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (branch_id) REFERENCES branches(branch_id)
+);
+
+-- 8. Pre-populate branches and services
+INSERT INTO branches (branch_name) VALUES
+('Selangor Branch (Kajang Hub)'),
+('Kuala Lumpur Main Hub');
+
+INSERT INTO services (service_name) VALUES
+('Pet Food &amp; Supplies'),
+('Grooming &amp; Spa');

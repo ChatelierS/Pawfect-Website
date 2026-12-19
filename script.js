@@ -15,47 +15,7 @@ function toggleSidebar() {
 /**
  * Automatically injects the site footer into #site-footer on page load
  */
-function loadFooter() {
-  var footerContainer = document.getElementById("site-footer");
-  if (!footerContainer) return;
 
-  footerContainer.innerHTML =
-    '<div class="footer-container">' +
-      '<div class="footer-col">' +
-        '<h4>Pawfect Pet Supplies</h4>' +
-        '<p>Dedicated to delivering top-tier pet nutrition, wellness care, and grooming services across Malaysia since 2026.</p>' +
-      '</div>' +
-      '<div class="footer-col">' +
-        '<h4>Quick Links</h4>' +
-        '<ul>' +
-          '<li><a href="index.html">Home</a></li>' +
-          '<li><a href="about.html">About Us</a></li>' +
-          '<li><a href="products.html">Products & Services</a></li>' +
-          '<li><a href="contact.html">Contact Us</a></li>' +
-        '</ul>' +
-      '</div>' +
-      '<div class="footer-col">' +
-        '<h4>Contact Info</h4>' +
-        '<p>📍 No. 12, Jalan Pet Care, 43000 Kajang, Selangor</p>' +
-        '<p>📞 +60 3-8921 5566</p>' +
-        '<p>✉️ support@pawfectpets.com.my</p>' +
-      '</div>' +
-      '<div class="footer-col">' +
-        '<h4>Reference Link</h4>' +
-        '<a href="https://petsmore.com.my/" target="_blank" class="external-link">Petsmore Malaysia Official Site ↗</a>' +
-      '</div>' +
-    '</div>' +
-    '<div class="footer-bottom">' +
-      '<p>&copy; 2026 Pawfect Pet Supplies. National Defence University of Malaysia — Web Programming Assignment 1.</p>' +
-    '</div>';
-}
-
-// Run immediately or after DOM content loads
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", loadFooter);
-} else {
-  loadFooter();
-}
 
 /**
  * Opens product detail modal popup
@@ -70,6 +30,8 @@ function openModal(title, category, description, price, imgSrc) {
     document.getElementById('modalImg').src = imgSrc;
     document.getElementById('productModal').style.display = 'flex';
   }
+  if (document.getElementById("modalActionBtn")) document.getElementById("modalActionBtn").style.display = "inline-block";
+  if (document.getElementById("quickOrderForm")) document.getElementById("quickOrderForm").style.display = "none";
 }
 
 /**
@@ -110,5 +72,83 @@ function filterProducts(category) {
   });
 }
 
-// Automatically load the footer when the page finishes loading
-document.addEventListener("DOMContentLoaded", loadFooter);
+/** 
+* Automatically injects the floating social bar into #social-bar 
+*/ 
+
+function openAuthModal(tab) {
+  document.getElementById("authModal").classList.add("open");
+  switchAuthTab(tab || "login");
+}
+
+function closeAuthModal() {
+  document.getElementById("authModal").classList.remove("open");
+}
+
+function switchAuthTab(tab) {
+  var isLogin = tab === "login";
+  document.getElementById("popupLoginForm").style.display = isLogin ? "block" : "none";
+  document.getElementById("popupRegisterForm").style.display = isLogin ? "none" : "block";
+  document.getElementById("tabLoginBtn").classList.toggle("active", isLogin);
+  document.getElementById("tabRegisterBtn").classList.toggle("active", !isLogin);
+}
+
+// Run all page loaders once when page loads
+function initPage() {
+  loadHeader();
+  loadFooter();
+  loadSocialBar();
+
+  document.querySelectorAll('a[href^="http"]').forEach(function(link) {
+    link.target = "_blank";
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initPage);
+} else {
+  initPage();
+}
+
+
+  const params = new URLSearchParams(window.location.search);
+  const status = params.get("status");
+  const box = document.getElementById("booking-status");
+
+  if (status === "success") {
+    box.style.display = "block";
+    box.style.background = "#d4edda";
+    box.style.color = "#155724";
+    box.innerText = "✅ Booking request submitted successfully to the database!";
+  } else if (status === "error") {
+    box.style.display = "block";
+    box.style.background = "#f8d7da";
+    box.style.color = "#721c24";
+    box.innerText = "❌ Submission failed. Please try again.";
+  }
+
+
+
+  //Add this to script.js (and reset quickOrderForm inside openModal() so it starts hidden each time you open a product):
+  function handleProductAction() {
+  var category = document.getElementById("modalCategory").innerText || "";
+  var title = document.getElementById("modalTitle").innerText || "";
+
+  if (category.indexOf("Grooming") !== -1) {
+    window.location.href = "contact.html";
+    return;
+  }
+
+  fetch("session_status.php")
+    .then(function(res) { return res.json(); })
+    .then(function(user) {
+      if (!user.logged_in) {
+        closeModal();
+        openAuthModal("login");
+      } else {
+        document.getElementById("orderProductName").value = title;
+        document.getElementById("modalActionBtn").style.display = "none";
+        document.getElementById("quickOrderForm").style.display = "block";
+      }
+    });
+}

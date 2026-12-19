@@ -10,56 +10,21 @@
 
   <div class="site-wrapper">
 
-    <aside class="far-left-tab">
-      <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Toggle Navigation Menu">☰</button>
-      <div id="sidebar-drawer" class="sidebar-drawer">
-        <div class="category-block">
-          <h4 class="category-title">🛍️ Product Categories</h4>
-          <ul class="category-list">
-            <li><a href="products.html">All Products & Services</a></li>
-            <li><a href="products.html?cat=dog">🐶 Dog Supplies</a></li>
-            <li><a href="products.html?cat=cat">🐱 Cat Supplies</a></li>
-            <li><a href="products.html?cat=health">💊 Healthcare & Wellness</a></li>
-            <li><a href="products.html?cat=grooming">✂️ Grooming Packages</a></li>
-          </ul>
-        </div>
-        <div class="category-block">
-          <h4 class="category-title">❓ Quick Help</h4>
-          <ul class="category-list">
-            <li><a href="index.html">🏠 Home Page</a></li>
-            <li><a href="about.html">ℹ️ About Us</a></li>
-            <li><a href="contact.html" class="active">📞 Contact & Booking</a></li>
-            <li><a href="products.html#grooming-terms">📄 Grooming Terms & Policy</a></li>
-            <li><a href="petsmore_pricelist.pdf" download>📥 Download Price List (PDF)</a></li>
-          </ul>
-        </div>
-      </div>
-    </aside>
+    <aside id="far-left-tab" class="far-left-tab"></aside>
 
     <div class="main-page-wrapper">
 
-      <header class="top-header">
-        <div class="logo">
-          <a href="index.html">
-            <img src="images/header.png" alt="Pawfect Pet Supplies Logo" class="logo-img">
-          </a>
-        </div>
-        <nav class="nav-menu">
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="products.html">Products & Services</a></li>
-            <li><a href="contact.html" class="active">Contact Us</a></li>
-          </ul>
-        </nav>
-      </header>
+      <header id="top-header" class="top-header"></header>
 
       <main class="main-content">
         <section class="contact-section">
           <h2>Get in Touch & Service Booking Form</h2>
           <p>Please fill out your contact details and service requirements below. Our team will respond within 24 hours.</p>
 
-          <form action="#" method="POST" class="contact-form">
+          <form action="submit_booking.php" method="POST" class="contact-form">
+		  
+			<div id="booking-status" style="display:none; padding:12px; margin-bottom:15px; border-radius:6px; font-weight:bold;"></div>
+		  
             <fieldset>
               <legend>Customer & Booking Information</legend>
 
@@ -100,9 +65,9 @@
                 <div class="form-group">
                   <label>Services Interested In *</label>
                   <div class="inline-group">
-                    <input type="checkbox" id="c-food" name="interests" value="Food">
+                    <input type="checkbox" id="c-food" name="interests[]" value="Food">
                     <label for="c-food" class="inline">Pet Food & Supplies</label>
-                    <input type="checkbox" id="c-grooming" name="interests" value="Grooming">
+                    <input type="checkbox" id="c-grooming" name="interests[]" value="Grooming">
                     <label for="c-grooming" class="inline">Grooming & Spa</label>
                   </div>
                 </div>
@@ -124,17 +89,11 @@
 
     </div>
   </div>
-  <div class="social-bar">
-  <a href="https://web.facebook.com/upnm2u/?_rdc=1&_rdr#" class="fb" aria-label="Facebook"><span>Facebook</span><img src="images/fb.png" ></a>
-  <a href="https://www.instagram.com/upnmofficial/" class="ig" aria-label="Instagram"><span>Instagram</span><img src="images/ig.png" ></a>
-  <a href="https://wa.me/60109252904" class="wa" aria-label="WhatsApp"><span>WhatsApp</span><img src="images/ws.png" ></a>
-  <a href="https://www.tiktok.com/@upnmofficial?lang=en" class="tt" aria-label="TikTok"><span>TikTok</span><img src="images/tt.png" ></a>
-  <a href="https://t.me/nrnrisaa" class="tg" aria-label="Telegram"><span>Telegram</span><img src="images/tele.png" ></a>
-</div>
-
-
-
-
+  
+<div id="social-bar" class="social-bar"></div>
+  <script src="header.js"></script>
+  <script src="sidebar.js"></script>
+  <script src="footer.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

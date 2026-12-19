@@ -1,13 +1,20 @@
 <?php
+session_start();
 require "db.php";
 
-$name         = $_POST['name'] ?? '';
-$email        = $_POST['email'] ?? '';
+$user_id      = isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : null;
+$name         = trim($_POST['name'] ?? '');
+$email        = trim($_POST['email'] ?? '');
 $service_date = str_replace('T', ' ', $_POST['service_date'] ?? '') . ':00';
 $branch       = $_POST['branch'] ?? 'selangor';
 $pet_type     = $_POST['pet_type'] ?? 'Dog';
-$message      = $_POST['message'] ?? '';
+$message      = trim($_POST['message'] ?? '');
 $interests    = $_POST['interests'] ?? [];
+
+if (empty($name) || empty($email) || empty($_POST['service_date'])) {
+    header("Location: contact.html?status=error");
+    exit();
+}
 
 $branch_name = ($branch === 'kl') ? 'Kuala Lumpur Main Hub' : 'Selangor Branch (Kajang Hub)';
 
@@ -23,10 +30,10 @@ mysqli_stmt_bind_result($stmt, $branch_id);
 mysqli_stmt_fetch($stmt);
 mysqli_stmt_close($stmt);
 
-$sql = "INSERT INTO bookings (contact_full_name, email, preferred_datetime, branch_id, pet_type, message_details)
-        VALUES (?, ?, ?, ?, ?, ?)";
+$sql = "INSERT INTO bookings (user_id, contact_full_name, email, preferred_datetime, branch_id, pet_type, message_details)
+        VALUES (?, ?, ?, ?, ?, ?, ?)";
 $stmt = mysqli_prepare($conn, $sql);
-mysqli_stmt_bind_param($stmt, "sssiss", $name, $email, $service_date, $branch_id, $pet_type, $message);
+mysqli_stmt_bind_param($stmt, "isssiss", $user_id, $name, $email, $service_date, $branch_id, $pet_type, $message);
 
 if (mysqli_stmt_execute($stmt)) {
     $booking_id = mysqli_insert_id($conn);
@@ -59,12 +66,14 @@ if (mysqli_stmt_execute($stmt)) {
         }
     }
 
-    echo "Booking submitted successfully! ID: " . (int)$booking_id;
-} else {
-    echo "Submission failed.";
-    mysqli_stmt_close($stmt);
-}
-
-mysqli_close($conn);
+    mysqli_close($conn); 
+	header("Location: contact.html?status=success"); 
+	exit(); 
+	} else { 
+	mysqli_stmt_close($stmt); 
+	mysqli_close($conn); 
+	header("Location: contact.html?status=error"); 
+	exit(); 
+	} 
 ?>
-<br><a href="contact.html">Back</a>
+
