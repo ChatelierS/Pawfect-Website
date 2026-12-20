@@ -2,7 +2,7 @@
 session_start();
 require "db.php";
 
-$user_id      = isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : null;
+$user_id      = !empty($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : null;
 $name         = trim($_POST['name'] ?? '');
 $email        = trim($_POST['email'] ?? '');
 $service_date = str_replace('T', ' ', $_POST['service_date'] ?? '') . ':00';
@@ -44,27 +44,35 @@ if (mysqli_stmt_execute($stmt)) {
         'Grooming' => 'Grooming & Spa'
     ];
 
+
     foreach ($interests as $item) {
-        if (!isset($service_map[$item])) {
-            continue;
-        }
-        $service_name = $service_map[$item];
-
-        $q = mysqli_prepare($conn, "SELECT service_id FROM services WHERE service_name = ?");
-        mysqli_stmt_bind_param($q, "s", $service_name);
-        mysqli_stmt_execute($q);
-        mysqli_stmt_bind_result($q, $service_id);
-
-        if (mysqli_stmt_fetch($q)) {
-            mysqli_stmt_close($q);
-            $ins = mysqli_prepare($conn, "INSERT IGNORE INTO booking_services (booking_id, service_id) VALUES (?, ?)");
-            mysqli_stmt_bind_param($ins, "ii", $booking_id, $service_id);
-            mysqli_stmt_execute($ins);
-            mysqli_stmt_close($ins);
-        } else {
-            mysqli_stmt_close($q);
-        }
+    if (!isset($service_map[$item])) {
+        continue;
     }
+    $service_name = $service_map[$item];
+
+    // Ensure the exact service_name exists in the services table
+    $add_srv = mysqli_prepare($conn, "INSERT IGNORE INTO services (service_name) VALUES (?)");
+    mysqli_stmt_bind_param($add_srv, "s", $service_name);
+    mysqli_stmt_execute($add_srv);
+    mysqli_stmt_close($add_srv);
+
+    // Now fetch its service_id
+    $q = mysqli_prepare($conn, "SELECT service_id FROM services WHERE service_name = ?");
+    mysqli_stmt_bind_param($q, "s", $service_name);
+    mysqli_stmt_execute($q);
+    mysqli_stmt_bind_result($q, $service_id);
+
+    if (mysqli_stmt_fetch($q)) {
+        mysqli_stmt_close($q);
+        $ins = mysqli_prepare($conn, "INSERT INTO booking_services (booking_id, service_id) VALUES (?, ?)");
+        mysqli_stmt_bind_param($ins, "ii", $booking_id, $service_id);
+        mysqli_stmt_execute($ins) or die("booking_services error: " . mysqli_error($conn));
+        mysqli_stmt_close($ins);
+    } else {
+        mysqli_stmt_close($q);
+    }
+}
 
     mysqli_close($conn); 
 	header("Location: contact.html?status=success"); 
