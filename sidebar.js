@@ -24,7 +24,7 @@ function loadSidebar() {
           '<li><a href="about.html"' + (page === "about.html" ? ' class="active"' : '') + '>ℹ️ About Us</a></li>' +
           '<li><a href="contact.html"' + (page === "contact.html" ? ' class="active"' : '') + '>📞 Contact & Booking</a></li>' +
           '<li><a href="products.html#grooming-terms">📄 Grooming Terms & Policy</a></li>' +
-          '<li><a href="petsmore_pricelist.pdf" download>📥 Download Price List (PDF)</a></li>' +
+          '<li><a href="pricelist.php" target="_blank">📄 View / Download Price List</a></li>' +
         '</ul>' +
       '</div>' +
     '</div>';

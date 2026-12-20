@@ -23,7 +23,7 @@ $orders_result = mysqli_query($conn, $orders_sql);
 
 // Fetch all bookings (added bk.branch_id)
 $bookings_sql = "
-    SELECT bk.booking_id, bk.contact_full_name, bk.email, bk.pet_type, bk.branch_id, b.branch_name, bk.preferred_datetime, bk.status
+    SELECT bk.booking_id, bk.contact_full_name, bk.email, bk.pet_type, bk.branch_id, b.branch_name, bk.preferred_datetime, bk.message_details, bk.status
     FROM bookings bk
     JOIN branches b ON bk.branch_id = b.branch_id
     ORDER BY bk.created_at DESC
@@ -32,6 +32,9 @@ $bookings_result = mysqli_query($conn, $bookings_sql);
 
 // Fetch branches for the Edit Modal dropdown
 $branches_result = mysqli_query($conn, "SELECT branch_id, branch_name FROM branches ORDER BY branch_name");
+
+//fetch product  list for the Edit Modal dropdown
+$products_result = mysqli_query($conn, "SELECT * FROM products ORDER BY product_id DESC");
 
 ?>
 <!DOCTYPE html>
@@ -59,6 +62,19 @@ $branches_result = mysqli_query($conn, "SELECT branch_id, branch_name FROM branc
           <div style="background:#d4edda; color:#155724; padding:12px; border-radius:6px; margin:15px 0;">
             Record deleted successfully!
           </div>
+
+        <?php elseif ($msg === "product_added"): ?>
+            <div style="background:#d4edda; color:#155724; padding:12px; border-radius:6px; margin:15px 0;">
+                Product / service added successfully!
+            </div>
+        <?php elseif ($msg === "product_updated"): ?>
+            <div style="background:#d4edda; color:#155724; padding:12px; border-radius:6px; margin:15px 0;">
+                Product / service updated successfully!
+            </div>
+        <?php elseif ($msg === "product_deleted"): ?>
+            <div style="background:#d4edda; color:#155724; padding:12px; border-radius:6px; margin:15px 0;">
+            Product / service deleted successfully!
+            </div>
         <?php endif; ?>
 
         <?php if ($err): ?>
@@ -90,7 +106,10 @@ $branches_result = mysqli_query($conn, "SELECT branch_id, branch_name FROM branc
                   <?php $badgeClass = "badge-" . strtolower($row["status"]); ?>
                   <tr>
                     <td>#<?php echo (int)$row["order_id"]; ?></td>
-                    <td><?php echo htmlspecialchars($row["full_name"]); ?><br><small><?php echo htmlspecialchars($row["email"]); ?></small></td>
+                    <td><?php echo htmlspecialchars($row["full_name"]); ?><br><small><a href="mailto:<?php echo htmlspecialchars($row['email']); ?>">
+                            <?php echo htmlspecialchars($row['email']); ?>
+                    </a>
+                    </small></td>
                     <td><?php echo htmlspecialchars($row["product_name"]); ?></td>
                     <td><?php echo (int)$row["quantity"]; ?></td>
                     <td><?php echo htmlspecialchars($row["branch_name"]); ?></td>
@@ -129,22 +148,31 @@ $branches_result = mysqli_query($conn, "SELECT branch_id, branch_name FROM branc
                 <th>Pet Type</th>
                 <th>Branch</th>
                 <th>Preferred Date/Time</th>
+                <th>Message</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               <?php if (mysqli_num_rows($bookings_result) === 0): ?>
-                <tr><td colspan="7">No service bookings yet.</td></tr>
+                <tr><td colspan="8">No service bookings yet.</td></tr>
               <?php else: ?>
                 <?php while ($row = mysqli_fetch_assoc($bookings_result)): ?>
                   <?php $badgeClass = "badge-" . strtolower($row["status"]); ?>
                   <tr>
                     <td>#<?php echo (int)$row["booking_id"]; ?></td>
-                    <td><?php echo htmlspecialchars($row["contact_full_name"]); ?><br><small><?php echo htmlspecialchars($row["email"]); ?></small></td>
+                    <td><?php echo htmlspecialchars($row["contact_full_name"]); ?><br><small><a href="mailto:<?php echo htmlspecialchars($row['email']); ?>">
+                    <?php echo htmlspecialchars($row['email']); ?>
+                </a>
+                </small></td>
                     <td><?php echo htmlspecialchars($row["pet_type"]); ?></td>
                     <td><?php echo htmlspecialchars($row["branch_name"]); ?></td>
                     <td><?php echo htmlspecialchars($row["preferred_datetime"]); ?></td>
+                    <td>
+                        <?php echo !empty($row["message_details"])
+                            ? nl2br(htmlspecialchars($row["message_details"]))
+                            : "<em>No message</em>"; ?>
+                    </td>
                     <td><span class="badge <?php echo htmlspecialchars($badgeClass); ?>"><?php echo htmlspecialchars($row["status"]); ?></span></td>
                     <td>
                       
@@ -168,6 +196,70 @@ $branches_result = mysqli_query($conn, "SELECT branch_id, branch_name FROM branc
             </tbody>
           </table>
         </div>
+
+                    
+  <div style="display:flex; justify-content:space-between; align-items:center; width:92%; max-width:1150px; margin-top:32px; gap:16px;">
+  <h3 style="margin:0; white-space:nowrap;">Products & Services Catalog</h3>
+  <button type="button"
+          onclick="openAddProductModal()"
+          style="width:auto; margin:0; padding:8px 16px; white-space:nowrap; background:#ee6c4d; color:#fff; border:1px solid #d95a3c; border-radius:6px; font-weight:600; cursor:pointer;">
+    + Add Product / Service
+  </button>
+           
+    </div>
+
+    <table class="crud-table catalog-table">
+    <thead>
+        <tr>
+        <th>ID</th>
+        <th>Item</th>
+        <th>Category</th>
+        <th>Brand / Type</th>
+        <th>Price (RM)</th>
+        <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php if (mysqli_num_rows($products_result) === 0): ?>
+        <tr><td colspan="6">No products or services found.</td></tr>
+        <?php else: ?>
+        <?php while ($p = mysqli_fetch_assoc($products_result)): ?>
+            <tr>
+            <td>#<?php echo (int)$p["product_id"]; ?></td>
+            <td>
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <img src="<?php echo htmlspecialchars($p["image_path"]); ?>"
+                        alt="<?php echo htmlspecialchars($p["title"]); ?>"
+                        class="table-thumb"
+                        onclick="openImagePreview(this.src, this.alt)">
+                    <strong><?php echo htmlspecialchars($p["title"]); ?></strong>
+                </div>
+            </td>
+            <td><?php echo htmlspecialchars($p["category"]); ?></td>
+            <td><?php echo htmlspecialchars($p["brand"]); ?></td>
+            <td>RM <?php echo number_format((float)$p["price"], 2); ?></td>
+            <td>
+                <button type="button" class="action-link btn-edit" style="border:none; cursor:pointer;"
+                onclick='openEditProductModal(
+                    <?php echo (int)$p["product_id"]; ?>,
+                    <?php echo json_encode($p["category"]); ?>,
+                    <?php echo json_encode($p["title"]); ?>,
+                    <?php echo json_encode($p["brand"]); ?>,
+                    <?php echo json_encode($p["modal_category"]); ?>,
+                    <?php echo json_encode($p["description"]); ?>,
+                    <?php echo json_encode((float)$p["price"]); ?>,
+                    <?php echo json_encode($p["image_path"]); ?>
+                )'>Edit</button>
+                <a href="delete_product.php?id=<?php echo (int)$p["product_id"]; ?>"
+                class="action-link btn-delete"
+                onclick="return confirm('Delete this product/service?');">Delete</a>
+            </td>
+            </tr>
+        <?php endwhile; ?>
+        <?php endif; ?>
+    </tbody>
+    </table>
+        
       </main>
 
       <footer id="site-footer" class="site-footer"></footer>
@@ -176,7 +268,7 @@ $branches_result = mysqli_query($conn, "SELECT branch_id, branch_name FROM branc
   <div id="social-bar" class="social-bar"></div>
 
  <!-- Edit Popup Modal -->
-  <div id="editModal" class="auth-modal-overlay">
+  <div id="editModal" class="auth-modal-overlay" onclick="if (event.target === this) closeEditModal();">
     <div class="auth-modal-box">
       <button type="button" class="auth-close-btn" onclick="closeEditModal()">&times;</button>
       <h3 id="editModalTitle" style="margin-bottom:8px;">Edit Record</h3>
@@ -233,6 +325,121 @@ $branches_result = mysqli_query($conn, "SELECT branch_id, branch_name FROM branc
       document.getElementById("editModal").classList.remove("open");
     }
   </script>
+
+<div id="productAdminModal" class="auth-modal-overlay" onclick="if (event.target === this) closeProductAdminModal();">
+  <div class="auth-modal-box">
+    <button type="button" class="auth-close-btn" onclick="closeProductAdminModal()">&times;</button>
+    <h3 id="prodModalTitle" style="margin-bottom:12px;">Add Product / Service</h3>
+
+    <form action="save_product.php" method="POST" enctype="multipart/form-data">
+         <input type="hidden" id="prodId" name="product_id" value="0">
+          <input type="hidden" id="prodExistingImg" name="existing_image_path" value="">
+
+      <div class="form-group">
+        <label for="prodCategory">Category *</label>
+        <select id="prodCategory" name="category" required style="width:100%; padding:9px; border:1px solid #ccc; border-radius:5px;">
+          <option value="dog">Dog Supplies</option>
+          <option value="cat">Cat Supplies</option>
+          <option value="health">Healthcare & Wellness</option>
+          <option value="grooming">Grooming Service</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="prodTitle">Title *</label>
+        <input type="text" id="prodTitle" name="title" required>
+      </div>
+
+      <div class="form-group">
+        <label for="prodBrand">Brand / Package Label *</label>
+        <input type="text" id="prodBrand" name="brand" placeholder="e.g. Brand: ACANA or Service Package" required>
+      </div>
+
+      <div class="form-group">
+        <label for="prodModalCat">Detail Badge (Optional)</label>
+        <input type="text" id="prodModalCat" name="modal_category" placeholder="e.g. Brand: ACANA (Dog Food)">
+      </div>
+
+      <div class="form-group">
+        <label for="prodPrice">Price (RM) *</label>
+        <input type="number" step="0.01" min="0.10" id="prodPrice" name="price" required>
+      </div>
+
+      <div class="form-group">
+    <label for="prodImgFile">Product / Service Image</label>
+    <input type="file" id="prodImgFile" name="image_file" accept="image/*">
+    <small id="prodImgHint" style="color:#666; display:block; margin-top:4px;"></small>
+  </div>
+
+      <div class="form-group">
+        <label for="prodDesc">Description</label>
+        <textarea id="prodDesc" name="description" rows="3" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:5px;"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" style="width:100%; margin-top:8px;">Save Item</button>
+    </form>
+  </div>
+</div>
+
+<!-- Expanded Image Preview Modal -->
+<div id="imagePreviewModal" class="auth-modal-overlay" onclick="if (event.target === this) closeImagePreview();">
+  <div class="image-preview-box">
+    <button type="button" class="auth-close-btn" onclick="closeImagePreview()">&times;</button>
+    <img id="previewModalImg" src="" alt="Preview">
+    <p id="previewModalCaption" style="margin:10px 0 0; font-weight:600; color:#333;"></p>
+  </div>
+</div>
+
+<script>
+  function openImagePreview(src, title) {
+    document.getElementById("previewModalImg").src = src;
+    document.getElementById("previewModalCaption").innerText = title;
+    document.getElementById("imagePreviewModal").classList.add("open");
+  }
+
+  function closeImagePreview() {
+    document.getElementById("imagePreviewModal").classList.remove("open");
+  }
+</script>   
+
+<script>
+  function openAddProductModal() {
+    document.getElementById("prodModalTitle").innerText = "Add Product / Service";
+    document.getElementById("prodId").value = "0";
+     document.getElementById("prodExistingImg").value = "";
+  document.getElementById("prodImgFile").value = "";
+  document.getElementById("prodImgFile").required = true; // required when adding new
+  document.getElementById("prodImgHint").innerText = "Upload a JPG, PNG, or WebP image.";
+    document.getElementById("prodCategory").value = "dog";
+    document.getElementById("prodTitle").value = "";
+    document.getElementById("prodBrand").value = "";
+    document.getElementById("prodModalCat").value = "";
+    document.getElementById("prodPrice").value = "";
+    document.getElementById("prodDesc").value = "";
+    document.getElementById("productAdminModal").classList.add("open");
+  }
+
+  function openEditProductModal(id, category, title, brand, modalCat, desc, price, img) {
+    document.getElementById("prodModalTitle").innerText = "Edit Item #" + id;
+    document.getElementById("prodId").value = id;
+    document.getElementById("prodExistingImg").value = img;
+  document.getElementById("prodImgFile").value = "";
+  document.getElementById("prodImgFile").required = false; // optional when editing
+  document.getElementById("prodImgHint").innerText = "Leave blank to keep current image.";
+    document.getElementById("prodCategory").value = category;
+    document.getElementById("prodTitle").value = title;
+    document.getElementById("prodBrand").value = brand;
+    document.getElementById("prodModalCat").value = modalCat;
+    document.getElementById("prodDesc").value = desc;
+    document.getElementById("prodPrice").value = price;
+    document.getElementById("productAdminModal").classList.add("open");
+  }
+
+  function closeProductAdminModal() {
+    document.getElementById("productAdminModal").classList.remove("open");
+  }
+</script>
+
 
   <script src="header.js"></script>
   <script src="sidebar.js"></script>

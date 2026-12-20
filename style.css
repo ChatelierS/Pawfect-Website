@@ -804,3 +804,94 @@ textarea {
   color: #ee6c4d;
   text-decoration: underline;
 }
+
+/* Make the Admin table wider and add clear grid lines */
+.catalog-table {
+  width: 92%;
+  max-width: 1150px;
+  border-collapse: collapse;
+  margin-top: 12px;
+  background: #ffffff;
+}
+
+.catalog-table th,
+.catalog-table td {
+  border: 1px solid #cfd8dc;
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.catalog-table th {
+  background-color: #f4f6f8;
+  font-weight: 700;
+}
+
+/* Give Item & Brand/Type the widest columns */
+.catalog-table th:nth-child(1) { width: 6%; }   /* ID */
+.catalog-table th:nth-child(2) { width: 34%; }  /* Item (priority) */
+.catalog-table th:nth-child(3) { width: 12%; }  /* Category */
+.catalog-table th:nth-child(4) { width: 22%; }  /* Brand / Type (priority) */
+.catalog-table th:nth-child(5) { width: 12%; }  /* Price */
+.catalog-table th:nth-child(6) { width: 14%; }  /* Actions */
+
+.auth-modal-box {
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.auth-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #333333;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.auth-close-btn:hover {
+  color: #ee6c4d;
+}
+
+
+.table-thumb {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #cfd8dc;
+  flex-shrink: 0;
+  background: #fafafa;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.table-thumb:hover {
+  transform: scale(1.06);
+  border-color: #ee6c4d;
+}
+
+.image-preview-box {
+  position: relative;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 90vw;
+  max-height: 90vh;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.image-preview-box img {
+  max-width: 80vw;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto;
+}
